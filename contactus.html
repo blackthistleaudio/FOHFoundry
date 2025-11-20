@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FOH Foundry – Coming Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-start: #050816;
+      --bg-end: #151c3b;
+      --accent: #ffb84d;
+      --accent-soft: rgba(255, 184, 77, 0.12);
+      --text-main: #f5f5f5;
+      --text-muted: #b6bdd3;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top left, #222a4a 0, #050816 45%, #02010a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .wrapper {
+      max-width: 640px;
+      width: 100%;
+      background: rgba(5, 8, 22, 0.85);
+      border-radius: 24px;
+      border: 1px solid var(--border-subtle);
+      padding: 2.4rem 2.2rem;
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(20px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+      align-items: center;
+    }
+
+    .logo-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 20% 0, #ffffff 0, #ffb84d 12%, #ff5e5e 40%, #4b63ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Simple “mixer faders” motif */
+    .fader {
+      width: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      position: absolute;
+      bottom: 7px;
+    }
+    .f1 { height: 18px; left: 12px; }
+    .f2 { height: 24px; left: 18px; }
+    .f3 { height: 14px; left: 24px; }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-text-sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 2.6rem);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      justify-content: center;
+      align-items: center;
+    }
+    h2 {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      justify-content: center;
+      align-items: center;
+    }
+    h3 {
+      font-size: clamp(1.1rem, 3vw, 1.2rem);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .accent-underline {
+      display: inline-block;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .accent-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.3rem;
+      width: 56%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0.9;
+    }
+
+    p.lead {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .panel {
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, var(--accent-soft), rgba(15, 23, 42, 0.96));
+      padding: 1.25rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .panel-highlight {
+      font-size: 0.95rem;
+    }
+
+    .panel-highlight strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .notify-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .notify-row input[type="email"] {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 0.7rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .notify-row input::placeholder {
+      color: #606884;
+    }
+
+    .notify-row button {
+      border: none;
+      cursor: pointer;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: linear-gradient(135deg, #ffb84d, #ff7b4d);
+      color: #1f2937;
+      white-space: nowrap;
+    }
+
+    .notify-row button:hover {
+      filter: brightness(1.05);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: white;
+      margin-top: 0.2rem;
+    }
+
+    .meta span {
+      opacity: 0.92;
+    }
+
+    .meta strong {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 0.4rem;
+    }
+
+    .social-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .social-pill:hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+    }
+
+    @media (max-width: 480px) {
+      .wrapper {
+        padding: 1.9rem 1.6rem;
+        border-radius: 18px;
+      }
+
+      .logo-row {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .notify-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .notify-row button {
+        width: 100%;
+        text-align: center;
+        justify-content: centre;
+      }
+
+      .meta {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <div class="badge" align="center">
+      <span class="badge-dot"></span>
+      <span>New site in the mix</span>
+    </div>
+
+
+      <div class="logo-text">
+        <br/>
+        <div class="logo-text-main"><H1>FOH Foundry</H1></div>
+        <div class="logo-text-sub"><H2>Live sound • Systems • Training</H2></div>
+      </div>
+    </div>
+
+    <div id="zf_div_xQw-MIk7EQEL-4kGqXJIG4HpA9CdiY23MpIoE2cMVxM">
+</div>
+<script type="text/javascript">
+(function() {
+  try{
+    var f = document.createElement("iframe");
+    
+      var ifrmSrc = 'https://forms.zohopublic.com/liamsomervillegm1/form/ContactUs/formperma/xQw-MIk7EQEL-4kGqXJIG4HpA9CdiY23MpIoE2cMVxM?zf_rszfm=1';
+    
+    
+        try{
+      if ( typeof ZFAdvLead != "undefined" && typeof zfutm_zfAdvLead != "undefined" ) {
+        for( var prmIdx = 0 ; prmIdx < ZFAdvLead.utmPNameArr.length ; prmIdx ++ ) {
+            var utmPm = ZFAdvLead.utmPNameArr[ prmIdx ];
+            utmPm = ( ZFAdvLead.isSameDomian && ( ZFAdvLead.utmcustPNameArr.indexOf(utmPm) == -1 ) ) ? "zf_" + utmPm : utmPm;
+            var utmVal = zfutm_zfAdvLead.zfautm_gC_enc( ZFAdvLead.utmPNameArr[ prmIdx ] );
+            if ( typeof utmVal !== "undefined" ) {
+              if ( utmVal != "" ) {
+                if(ifrmSrc.indexOf('?') > 0){
+                     ifrmSrc = ifrmSrc+'&'+utmPm+'='+utmVal;
+                }else{
+                    ifrmSrc = ifrmSrc+'?'+utmPm+'='+utmVal;
+                }
+              }
+            }
+        }
+      }
+      if ( typeof ZFLead !== "undefined" && typeof zfutm_zfLead !== "undefined" ) {
+        for( var prmIdx = 0 ; prmIdx < ZFLead.utmPNameArr.length ; prmIdx ++ ) {
+              var utmPm = ZFLead.utmPNameArr[ prmIdx ];
+              var utmVal = zfutm_zfLead.zfutm_gC_enc( ZFLead.utmPNameArr[ prmIdx ] );
+              if ( typeof utmVal !== "undefined" ) {
+                if ( utmVal != "" ){
+                  if(ifrmSrc.indexOf('?') > 0){
+                    ifrmSrc = ifrmSrc+'&'+utmPm+'='+utmVal;//No I18N
+                  }else{
+                    ifrmSrc = ifrmSrc+'?'+utmPm+'='+utmVal;//No I18N
+                  }
+                }
+              }
+            }
+      }
+    }catch(e){}
+    
+    f.src = ifrmSrc;
+    f.style.border="none";
+    f.style.height="885px";
+    f.style.width="90%";
+    f.style.transition="all 0.5s ease";
+    f.setAttribute("aria-label", 'Contact Us');
+    
+    var d = document.getElementById("zf_div_xQw-MIk7EQEL-4kGqXJIG4HpA9CdiY23MpIoE2cMVxM");
+    d.appendChild(f);
+    window.addEventListener('message', function (){
+      var evntData = event.data;
+      if( evntData && evntData.constructor == String ){
+        var zf_ifrm_data = evntData.split("|");
+        if ( zf_ifrm_data.length == 2 || zf_ifrm_data.length == 3 ) {
+          var zf_perma = zf_ifrm_data[0];
+          var zf_ifrm_ht_nw = ( parseInt(zf_ifrm_data[1], 10) + 15 ) + "px";
+          var iframe = document.getElementById("zf_div_xQw-MIk7EQEL-4kGqXJIG4HpA9CdiY23MpIoE2cMVxM").getElementsByTagName("iframe")[0];
+          if ( (iframe.src).indexOf('formperma') > 0 && (iframe.src).indexOf(zf_perma) > 0 ) {
+            var prevIframeHeight = iframe.style.height;
+            var zf_tout = false;
+            if( zf_ifrm_data.length == 3 ) {
+                iframe.scrollIntoView();
+                zf_tout = true;
+            }
+
+            if ( prevIframeHeight != zf_ifrm_ht_nw ) {
+              if( zf_tout ) {
+                  setTimeout(function(){
+                      iframe.style.height = zf_ifrm_ht_nw;
+                  },500);
+              } else {
+                  iframe.style.height = zf_ifrm_ht_nw;
+              }
+            }
+          }
+        }
+      }
+    }, false);
+    }catch(e){}
+})();
+</script>   
+
+
+
+
+
+      <div class="meta" style="text-align: center;">
+        <span><h3>Launching <strong>2026</strong> – exact date TBC.</span>
+      </div>
+          <div class="meta">
+        <span><h2>Built by engineers, for engineers.</span>
+      </div>
+    </section>
+
+    <div class="social-row" aria-label="Social links">
+      <!-- Replace # with your real links when ready -->
+      <a class="social-pill" href="https://www.facebook.com/profile.php?id=61583851628039" target="_blank" rel="noreferrer">Instagram</a>
+      <a class="social-pill" href="#" target="_blank" rel="noreferrer">Facebook</a>
+      <a class="social-pill" href="https://www.youtube.com/channel/UCuBmfkZf6opshUFYUsCaBDA" target="_blank" rel="noreferrer">YouTube</a>
+    </div>
+  </main>
+</body>
+</html>
